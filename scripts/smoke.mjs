@@ -47,10 +47,14 @@ try {
   const photoLoaded = await page.$eval('img[src="/helio-photo.jpg"]', (img) => img.complete && img.naturalWidth > 0);
   check(photoLoaded, 'profile photo loads');
 
-  for (const asset of ['favicon.svg', 'site.webmanifest', 'helio-photo.jpg', 'assets/helio-cv.pdf']) {
+  for (const asset of ['favicon.svg', 'site.webmanifest', 'helio-photo.jpg']) {
     const r = await page.request.get(new URL(asset, base).href);
     check(r.status() === 200, `/${asset} returns 200 (got ${r.status()})`);
   }
+
+  const cv = await page.request.get(new URL('cv/', base).href, { maxRedirects: 0 });
+  const cvBody = await cv.text();
+  check(cvBody.includes('https://www.linkedin.com/in/heliomedeiros/'), `/cv/ points to LinkedIn (got ${cv.status()})`);
 
   await page.click('#contact-btn');
   const mailto = await page

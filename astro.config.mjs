@@ -8,6 +8,9 @@ export default defineConfig({
   site: 'https://heliomedeiros.com',
   base: '/',
   output: 'static',
+  redirects: {
+    '/cv': 'https://www.linkedin.com/in/heliomedeiros/'
+  },
   vite: {
     plugins: [tailwindcss()]
   }
